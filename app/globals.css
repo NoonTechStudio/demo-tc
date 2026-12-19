@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-ink: #14110f;
+  --color-ink-soft: #2a2420;
+  --color-cream: #faf6ef;
+  --color-sand: #f2ebe0;
+  --color-sun: #fbb03b;
+  --color-ember: #f26b1d;
+  --color-flame: #e0471b;
+  --color-moss: #3d5a40;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Warm sunset gradient taken from the logo */
+.bg-sunset {
+  background-image: linear-gradient(120deg, #fbb03b 0%, #f7941d 40%, #e0471b 100%);
+}
+.text-sunset {
+  background-image: linear-gradient(100deg, #fbb03b 0%, #f26b1d 55%, #e0471b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero slow zoom */
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+.kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Horizontal scrollers */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Topographic line texture for dark sections */
+.topo {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(251, 176, 59, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(224, 71, 27, 0.12), transparent 45%),
+    repeating-radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 28px);
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .rise { animation: none; }
+  html { scroll-behavior: auto; }
 }
