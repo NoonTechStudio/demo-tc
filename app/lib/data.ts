@@ -3,8 +3,9 @@ const img = (file: string, token: string) => `${FB}${file}?alt=media&token=${tok
 const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1800&q=80`;
 
 export const CONTACT = {
-  phone: "9372121718",
-  phoneIntl: "919372121718",
+  // MeridianGrid, until the client confirms. Client: 93721 21718
+  phone: "8000403090",
+  phoneIntl: "918000403090",
   email: "trekkersclan@gmail.com",
   instagram: "https://www.instagram.com/trekkers_clan/",
   facebook: "https://www.facebook.com/people/Trekkers-clan/61554947372557/",
